@@ -1,0 +1,28 @@
+import type { Question } from '../../shared/types.ts';
+
+export const DEFAULT_QUESTIONS: Question[] = [
+  { day: 1, question: 'Wie heißt das Rentier mit der roten Nase?', answer: 'Rudolph', hint: 'Es führt den Schlitten des Weihnachtsmanns bei Nebel an.' },
+  { day: 2, question: 'Wie viele Kerzen hat ein klassischer Adventskranz?', answer: '4', hint: 'Eine für jeden Adventssonntag.' },
+  { day: 3, question: 'Wer gilt als Erfinder des Adventskranzes?', answer: 'Johann Hinrich Wichern', hint: 'Ein Hamburger Theologe, 1839, sein Kranz hatte ursprünglich viel mehr Kerzen.' },
+  { day: 4, question: 'Wessen Gedenktag wird am 6. Dezember gefeiert?', answer: 'Nikolaus', hint: 'Bischof von Myra, Stiefel vor der Tür.' },
+  { day: 5, question: 'Aus welcher Stadt kommen die berühmten Lebkuchen mit geschütztem Namen?', answer: 'Nürnberg', hint: 'Fränkische Stadt mit einem bekannten Christkindlesmarkt.' },
+  { day: 6, question: 'Welches warme Getränk aus Rotwein und Gewürzen gibt es auf jedem Weihnachtsmarkt?', answer: 'Glühwein', hint: 'Zimt, Nelken, Orangenschale – und es wird erhitzt.' },
+  { day: 7, question: 'Welches Weihnachtslied wurde 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen?', answer: 'Stille Nacht, heilige Nacht', hint: 'Joseph Mohr und Franz Xaver Gruber, begleitet von einer Gitarre.' },
+  { day: 8, question: 'Welche Baumart wird in Deutschland am häufigsten als Weihnachtsbaum gekauft?', answer: 'Nordmanntanne', hint: 'Benannt nach einem finnischen Botaniker, nadelt kaum.' },
+  { day: 9, question: 'Aus welcher Stadt stammt der berühmte Christstollen mit eigenem Siegel?', answer: 'Dresden', hint: 'Sächsische Landeshauptstadt, Striezelmarkt.' },
+  { day: 10, question: 'Welche drei Gaben brachten die Heiligen Drei Könige?', answer: 'Gold, Weihrauch und Myrrhe', hint: 'Ein Edelmetall und zwei Harze.' },
+  { day: 11, question: 'In welchem Land liegt laut finnischer Tradition das Dorf des Weihnachtsmanns?', answer: 'Finnland', hint: 'Rovaniemi in Lappland, am Polarkreis.' },
+  { day: 12, question: 'Wie heißt die Holzfigur, die mit ihrem Mund Nüsse knacken kann?', answer: 'Nussknacker', hint: 'Oft als Soldat oder König geschnitzt, bekannt aus dem Erzgebirge.' },
+  { day: 13, question: 'Welches Lichterfest wird am 13. Dezember in Schweden gefeiert?', answer: 'Luciafest', hint: 'Ein Mädchen mit einem Kerzenkranz auf dem Kopf.' },
+  { day: 14, question: 'Was ist neben Zucker die Hauptzutat von Marzipan?', answer: 'Mandeln', hint: 'Eine Steinfrucht, die oft als Nuss bezeichnet wird.' },
+  { day: 15, question: 'Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns – ohne Rudolph?', answer: '8', hint: 'Dasher, Dancer, Prancer, Vixen …' },
+  { day: 16, question: 'Welcher Komponist schrieb das Ballett „Der Nussknacker“?', answer: 'Tschaikowsky', hint: 'Russischer Komponist, auch „Schwanensee“.' },
+  { day: 17, question: 'Unter welcher Pflanze darf man sich an Weihnachten küssen?', answer: 'Mistel', hint: 'Sie wächst als Halbschmarotzer auf Bäumen, auch bei Asterix wichtig.' },
+  { day: 18, question: 'Wie heißt der rote „Weihnachtsstern“ botanisch bzw. mit seinem anderen Namen?', answer: 'Poinsettie', hint: 'Benannt nach einem US-Botschafter in Mexiko.' },
+  { day: 19, question: 'Wer besucht Ebenezer Scrooge in Dickens’ „Weihnachtsgeschichte“ als erster Geist?', answer: 'Jacob Marley', hint: 'Sein verstorbener Geschäftspartner, in Ketten.' },
+  { day: 20, question: 'An welchem Datum ist meist die Wintersonnenwende auf der Nordhalbkugel?', answer: '21. Dezember', hint: 'Der kürzeste Tag des Jahres, kurz vor Weihnachten.' },
+  { day: 21, question: 'Wie heißt die Figur aus dem Erzgebirge, aus deren Mund Rauch aufsteigt?', answer: 'Räuchermännchen', hint: 'Innen glimmt eine Räucherkerze.' },
+  { day: 22, question: 'Welcher Schauspieler spielte Kevin in „Kevin – Allein zu Haus“?', answer: 'Macaulay Culkin', hint: 'Kinderstar der 90er, Vorname beginnt mit M.' },
+  { day: 23, question: 'Wie heißt der grüne Weihnachtsmuffel von Dr. Seuss, der Weihnachten stehlen will?', answer: 'Grinch', hint: 'Er lebt auf einem Berg über Whoville.' },
+  { day: 24, question: 'Wie heißt der Abend des 24. Dezember?', answer: 'Heiligabend', hint: 'Auch „Heiliger Abend“ – die Bescherung!' },
+];

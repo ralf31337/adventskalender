@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+.git
+.github
+.cursor
+.claude
+*.md
+.env
+docker-compose.yml
+install.sh

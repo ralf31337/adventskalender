@@ -1,0 +1,15 @@
+services:
+  adventskalender:
+    image: ghcr.io/${GH_OWNER:?GH_OWNER must be set}/adventskalender:latest
+    container_name: adventskalender
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3024
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:${PORT:-3024}:3024"
+    volumes:
+      - ./data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
