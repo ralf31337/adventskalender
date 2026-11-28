@@ -16,7 +16,6 @@ FROM node:24-alpine
 ENV NODE_ENV=production \
     PORT=3024 \
     DATA_DIR=/data \
-    BASE_PATH= \
     TZ=Europe/Berlin
 RUN apk add --no-cache tzdata su-exec \
     && mkdir -p /data \

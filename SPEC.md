@@ -25,7 +25,7 @@ A web-based advent calendar with 24 doors. Behind each door is a question. A pla
 - On first visit the user sees a login screen and enters a keyword (any text, 1–64 characters).
 - The keyword is normalised (trimmed, lowercased). Same keyword = same user. Unknown keywords create a new user.
 - There is no further security by design – the keyword is only an identifier.
-- The keyword is stored in a signed, httpOnly cookie `ak_user` (`SameSite=Lax`, 60 days, path `BASE_PATH/`).
+- The keyword is stored in a signed, httpOnly cookie `ak_user` (`SameSite=Lax`, 60 days, path `/`).
 - The calendar header shows the keyword and an **Abmelden** (logout) button which clears the cookie and returns to the login screen.
 
 ### 3.2 Progress
@@ -127,7 +127,10 @@ Writes are atomic (write temp file, then rename) and serialised per file.
 
 ## 8. HTTP API
 
-All paths below are relative to `BASE_PATH` (see 9). The frontend uses only relative URLs; the server injects `<base href="BASE_PATH/">` into `index.html` at runtime, so the same image works at the root and below any path. With a `BASE_PATH`, requests to `/` and `BASE_PATH` redirect to `BASE_PATH/`. `GET /healthz` is always available without prefix (container healthcheck).
+Serving below a path (e.g. `https://example.com/adventskalender`) needs **no configuration**:
+- The frontend uses only relative URLs. A small inline script at the top of `index.html` derives the base URL from the browser location (path without a trailing `/admin`, always ending in `/`) and inserts a `<base>` element before the assets load.
+- The server drops any prefix in front of `/api/` and `/assets/`, so it works whether or not the reverse proxy strips the prefix. All other GET paths return `index.html`.
+- `GET /healthz` is available for the container healthcheck.
 
 User (cookie `ak_user`):
 - `POST /api/login { keyword }`, `POST /api/logout`, `GET /api/me`
@@ -151,7 +154,6 @@ Admin (cookie `ak_admin`):
 |---|---|---|
 | `PORT` | `3024` | HTTP port inside the container |
 | `DATA_DIR` | `/data` | Data directory |
-| `BASE_PATH` | – (root) | URL prefix when served below a path, e.g. `/adventskalender`. The reverse proxy must pass the path **unchanged** (no prefix stripping). |
 | `TZ` | `Europe/Berlin` | Container timezone |
 | `FAKE_DATE` | – | Override today's date for testing |
 

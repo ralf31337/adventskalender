@@ -22,11 +22,11 @@ The port `3024` is reachable on all network interfaces. If your reverse proxy ru
 
 ## Running below a path
 
-To serve the app at e.g. `https://example.com/adventskalender`, add `BASE_PATH=/adventskalender` to `.env` and run `docker compose up -d`. The reverse proxy must forward the path unchanged, without stripping the prefix. nginx example:
+The app works below any path, e.g. `https://example.com/adventskalender`, without configuration. It doesn't matter whether the reverse proxy strips the prefix or not. nginx example:
 
 ```nginx
 location /adventskalender/ {
-    proxy_pass http://127.0.0.1:3024;   # no trailing slash, so the path is kept
+    proxy_pass http://127.0.0.1:3024;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
