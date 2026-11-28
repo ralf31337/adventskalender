@@ -156,7 +156,7 @@ Admin (cookie `ak_admin`):
 
 - `Dockerfile`: multi-stage build on `node:24-alpine` (typecheck, build web and server, production dependencies only), `VOLUME /data`, `EXPOSE 3024`, healthcheck on `/api/health`.
 - `docker-entrypoint.sh`: starts as root, hands `/data` to the `node` user (so any bind-mounted host directory works) and then runs the app as `node` via `su-exec`.
-- `docker-compose.yml`: image `ghcr.io/${GH_OWNER}/adventskalender:latest`, volume `./data:/data`, `extra_hosts: host.docker.internal:host-gateway`, port `127.0.0.1:${PORT:-3024}:3024`, `restart: unless-stopped`.
+- `docker-compose.yml`: image `ghcr.io/${GH_OWNER}/adventskalender:latest`, volume `./data:/data`, `extra_hosts: host.docker.internal:host-gateway`, port `${BIND_ADDRESS:-0.0.0.0}:${PORT:-3024}:3024` (reachable from outside by default; set `BIND_ADDRESS=127.0.0.1` in `.env` to allow only local access), `restart: unless-stopped`.
 - GitHub workflow `.github/workflows/docker.yml`: on push to `main` (and manual trigger), builds for `linux/amd64` and `linux/arm64` and pushes **only** `ghcr.io/<owner>/adventskalender:latest`. No versions, no releases.
 - Repository: [github.com/ralf31337/adventskalender](https://github.com/ralf31337/adventskalender) (public), image `ghcr.io/ralf31337/adventskalender:latest`.
 
@@ -168,7 +168,7 @@ curl -fsSL https://raw.githubusercontent.com/ralf31337/adventskalender/main/inst
 
 - Installs into the **current directory**.
 - Checks that `docker` and `docker compose` are available.
-- Creates `data/`, writes/refreshes `docker-compose.yml`, creates `.env` only if missing (`GH_OWNER`, `PORT=3024`, `TZ=Europe/Berlin`).
+- Creates `data/`, writes/refreshes `docker-compose.yml`, creates `.env` only if missing (`GH_OWNER`, `PORT=3024`, `BIND_ADDRESS=0.0.0.0`, `TZ=Europe/Berlin`).
 - Runs `docker compose pull && docker compose up -d`.
 - Re-running updates to the latest image and keeps `.env` and `data/`.
 - Prints the URL and reminds to open `/admin` to set the password.

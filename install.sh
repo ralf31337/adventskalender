@@ -24,6 +24,8 @@ else
   cat > .env <<EOF
 GH_OWNER=${GH_OWNER}
 PORT=3024
+# Use 127.0.0.1 to allow only local access (e.g. reverse proxy on the same host)
+BIND_ADDRESS=0.0.0.0
 TZ=Europe/Berlin
 # FAKE_DATE=2026-12-10
 EOF
@@ -42,7 +44,7 @@ services:
       PORT: 3024
       DATA_DIR: /data
     ports:
-      - "127.0.0.1:${PORT:-3024}:3024"
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-3024}:3024"
     volumes:
       - ./data:/data
     extra_hosts:
@@ -57,8 +59,14 @@ docker compose up -d --remove-orphans
 
 PORT_VALUE="$(sed -n 's/^PORT=//p' .env | tail -n1)"
 PORT_VALUE="${PORT_VALUE:-3024}"
+BIND_VALUE="$(sed -n 's/^BIND_ADDRESS=//p' .env | tail -n1)"
+HOST_VALUE="127.0.0.1"
+if [ "${BIND_VALUE:-0.0.0.0}" = "0.0.0.0" ]; then
+  HOST_VALUE="$(hostname -I 2>/dev/null | awk '{print $1}')"
+  HOST_VALUE="${HOST_VALUE:-127.0.0.1}"
+fi
 
-info "Fertig! Der Kalender läuft unter http://127.0.0.1:${PORT_VALUE}"
+info "Fertig! Der Kalender läuft unter http://${HOST_VALUE}:${PORT_VALUE}"
 if [ ! -f data/admin.json ]; then
-  info "Wichtig: Öffne jetzt http://127.0.0.1:${PORT_VALUE}/admin und lege das Admin-Passwort fest."
+  info "Wichtig: Öffne jetzt http://${HOST_VALUE}:${PORT_VALUE}/admin und lege das Admin-Passwort fest."
 fi

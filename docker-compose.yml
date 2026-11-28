@@ -8,7 +8,7 @@ services:
       PORT: 3024
       DATA_DIR: /data
     ports:
-      - "127.0.0.1:${PORT:-3024}:3024"
+      - "${BIND_ADDRESS:-0.0.0.0}:${PORT:-3024}:3024"
     volumes:
       - ./data:/data
     extra_hosts:

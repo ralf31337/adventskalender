@@ -18,7 +18,7 @@ Running the same command again updates to the latest image. `.env` and `data/` a
 
 Then open `http://<server>:3024/admin` and **set the admin password right away**. Until it is set, anyone who can reach `/admin` can set it.
 
-The port is bound to `127.0.0.1` only. Put your reverse proxy in front of it.
+The port `3024` is reachable on all network interfaces. If your reverse proxy runs on the same host and the port should not be reachable from outside, set `BIND_ADDRESS=127.0.0.1` in `.env` and run `docker compose up -d`.
 
 ## Ollama
 
