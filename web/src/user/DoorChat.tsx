@@ -30,7 +30,7 @@ export function DoorChat({ day, onClose, onUnauthorized }: Props) {
   useEffect(() => {
     let cancelled = false;
     api
-      .post<DoorDetail>(`/api/doors/${day}/open`)
+      .post<DoorDetail>(`api/doors/${day}/open`)
       .then((detail) => {
         if (cancelled) return;
         setDoor(detail);
@@ -60,7 +60,7 @@ export function DoorChat({ day, onClose, onUnauthorized }: Props) {
     setInput('');
     setError(null);
     try {
-      const result = await api.post<ChatResponse>(`/api/doors/${day}/chat`, { message: text });
+      const result = await api.post<ChatResponse>(`api/doors/${day}/chat`, { message: text });
       setMessages((m) => [...m, result.userMessage, result.reply]);
       setDoor((d) => (d ? { ...d, solved: result.solved } : d));
       if (result.justSolved) setCelebrate(true);

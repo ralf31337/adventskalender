@@ -22,13 +22,13 @@ export function AdminApp() {
   const [tab, setTab] = useState<TabId>('questions');
 
   const refresh = useCallback(() => {
-    api.get<AdminStatus>('/api/admin/status').then(setStatus).catch(console.error);
+    api.get<AdminStatus>('api/admin/status').then(setStatus).catch(console.error);
   }, []);
 
   useEffect(refresh, [refresh]);
 
   async function logout() {
-    await api.post('/api/admin/logout');
+    await api.post('api/admin/logout');
     refresh();
   }
 
@@ -48,7 +48,7 @@ export function AdminApp() {
           ))}
         </nav>
         <div className="admin-header-actions">
-          <a className="ghost button" href="/">
+          <a className="ghost button" href="./">
             Zum Kalender
           </a>
           <button className="ghost" onClick={logout}>
@@ -83,7 +83,7 @@ function PasswordGate({ mode, onDone }: { mode: 'setup' | 'login'; onDone: () =>
     setBusy(true);
     setError(null);
     try {
-      await api.post(isSetup ? '/api/admin/setup' : '/api/admin/login', { password });
+      await api.post(isSetup ? 'api/admin/setup' : 'api/admin/login', { password });
       onDone();
     } catch (e) {
       setError(errorMessage(e));

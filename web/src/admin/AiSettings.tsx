@@ -13,7 +13,7 @@ export function AiSettings() {
     (host: string, port: number, report: boolean) =>
       test.run(async () => {
         const params = new URLSearchParams({ host, port: String(port) });
-        const result = await api.get<{ models: string[] }>(`/api/admin/models?${params}`);
+        const result = await api.get<{ models: string[] }>(`api/admin/models?${params}`);
         setModels(result.models);
         if (report) {
           test.setStatus({
@@ -29,7 +29,7 @@ export function AiSettings() {
 
   useEffect(() => {
     void save.run(async () => {
-      const loaded = await api.get<Settings>('/api/admin/settings');
+      const loaded = await api.get<Settings>('api/admin/settings');
       setSettings(loaded);
       void loadModels(loaded.ollamaHost, loaded.ollamaPort, false);
     });
@@ -91,7 +91,7 @@ export function AiSettings() {
           className="primary"
           disabled={save.busy}
           onClick={() =>
-            save.run(async () => setSettings(await api.put<Settings>('/api/admin/settings', settings)), 'Einstellungen gespeichert.')
+            save.run(async () => setSettings(await api.put<Settings>('api/admin/settings', settings)), 'Einstellungen gespeichert.')
           }
         >
           Speichern

@@ -1,14 +1,16 @@
 import crypto from 'node:crypto';
 import type { FastifyReply, FastifyRequest } from 'fastify';
+import { BASE_PATH } from './config.ts';
 import { getAdmin, normalizeKeyword } from './store.ts';
 
 const USER_COOKIE = 'ak_user';
 const ADMIN_COOKIE = 'ak_admin';
 const USER_MAX_AGE_S = 60 * 24 * 60 * 60;
 const ADMIN_MAX_AGE_S = 7 * 24 * 60 * 60;
+const COOKIE_PATH = `${BASE_PATH}/`;
 
 const cookieOptions = {
-  path: '/',
+  path: COOKIE_PATH,
   httpOnly: true,
   sameSite: 'lax' as const,
   signed: true,
@@ -31,7 +33,7 @@ export function setUserCookie(reply: FastifyReply, keyword: string): void {
 }
 
 export function clearUserCookie(reply: FastifyReply): void {
-  reply.clearCookie(USER_COOKIE, { path: '/' });
+  reply.clearCookie(USER_COOKIE, { path: COOKIE_PATH });
 }
 
 export function hashPassword(password: string): string {
@@ -62,7 +64,7 @@ export function setAdminCookie(reply: FastifyReply, passwordHash: string): void 
 }
 
 export function clearAdminCookie(reply: FastifyReply): void {
-  reply.clearCookie(ADMIN_COOKIE, { path: '/' });
+  reply.clearCookie(ADMIN_COOKIE, { path: COOKIE_PATH });
 }
 
 export async function isAdmin(request: FastifyRequest): Promise<boolean> {

@@ -20,6 +20,21 @@ Then open `http://<server>:3024/admin` and **set the admin password right away**
 
 The port `3024` is reachable on all network interfaces. If your reverse proxy runs on the same host and the port should not be reachable from outside, set `BIND_ADDRESS=127.0.0.1` in `.env` and run `docker compose up -d`.
 
+## Running below a path
+
+To serve the app at e.g. `https://example.com/adventskalender`, add `BASE_PATH=/adventskalender` to `.env` and run `docker compose up -d`. The reverse proxy must forward the path unchanged, without stripping the prefix. nginx example:
+
+```nginx
+location /adventskalender/ {
+    proxy_pass http://127.0.0.1:3024;   # no trailing slash, so the path is kept
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 180s;            # AI replies can take a while
+    client_max_body_size 12m;           # background upload
+}
+```
+
 ## Ollama
 
 The default is `host.docker.internal:11434`, which is Ollama running on the Docker host. On Linux, Ollama must listen on all interfaces:

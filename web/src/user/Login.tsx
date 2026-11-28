@@ -11,7 +11,7 @@ export function Login({ onLogin }: { onLogin: (keyword: string) => void }) {
     setBusy(true);
     setError(null);
     try {
-      const result = await api.post<{ keyword: string }>('/api/login', { keyword });
+      const result = await api.post<{ keyword: string }>('api/login', { keyword });
       onLogin(result.keyword);
     } catch (e) {
       setError(errorMessage(e));

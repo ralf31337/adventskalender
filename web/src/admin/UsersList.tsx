@@ -9,7 +9,7 @@ export function UsersList() {
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const { busy, status, run } = useAction();
 
-  const load = useCallback(() => run(async () => setUsers(await api.get<AdminUser[]>('/api/admin/users'))), [run]);
+  const load = useCallback(() => run(async () => setUsers(await api.get<AdminUser[]>('api/admin/users'))), [run]);
 
   useEffect(() => {
     void load();
@@ -17,17 +17,17 @@ export function UsersList() {
 
   async function reset(user: AdminUser) {
     if (!confirm(`Fortschritt von „${user.keyword}“ zurücksetzen?`)) return;
-    if (await run(() => api.post(`/api/admin/users/${user.id}/reset`), 'Zurückgesetzt.')) void load();
+    if (await run(() => api.post(`api/admin/users/${user.id}/reset`), 'Zurückgesetzt.')) void load();
   }
 
   async function toggleUnlockAll(user: AdminUser, unlockAll: boolean) {
     const text = unlockAll ? `Alle Türchen für „${user.keyword}“ freigeschaltet.` : `„${user.keyword}“ folgt wieder dem Datum.`;
-    if (await run(() => api.put(`/api/admin/users/${user.id}/unlock-all`, { unlockAll }), text)) void load();
+    if (await run(() => api.put(`api/admin/users/${user.id}/unlock-all`, { unlockAll }), text)) void load();
   }
 
   async function remove(user: AdminUser) {
     if (!confirm(`Benutzer „${user.keyword}“ löschen?`)) return;
-    if (await run(() => api.delete(`/api/admin/users/${user.id}`), 'Gelöscht.')) void load();
+    if (await run(() => api.delete(`api/admin/users/${user.id}`), 'Gelöscht.')) void load();
   }
 
   return (

@@ -26,6 +26,8 @@ GH_OWNER=${GH_OWNER}
 PORT=3024
 # Use 127.0.0.1 to allow only local access (e.g. reverse proxy on the same host)
 BIND_ADDRESS=0.0.0.0
+# URL prefix when served below a path, e.g. https://example.com/adventskalender
+# BASE_PATH=/adventskalender
 TZ=Europe/Berlin
 # FAKE_DATE=2026-12-10
 EOF

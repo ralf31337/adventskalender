@@ -20,7 +20,7 @@ export function Calendar({ onLogout, onUnauthorized }: Props) {
 
   const load = useCallback(async () => {
     try {
-      setCalendar(await api.get<CalendarResponse>('/api/calendar'));
+      setCalendar(await api.get<CalendarResponse>('api/calendar'));
       setError(null);
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) onUnauthorized();
@@ -55,7 +55,7 @@ export function Calendar({ onLogout, onUnauthorized }: Props) {
   }
 
   const background: CSSProperties | undefined = calendar?.hasBackground
-    ? { backgroundImage: `url(/api/background?v=${calendar.backgroundVersion})` }
+    ? { backgroundImage: `url(api/background?v=${calendar.backgroundVersion})` }
     : undefined;
   const doors = calendar ? DOOR_ORDER.map((day) => calendar.doors[day - 1]) : [];
   const solvedCount = calendar?.doors.filter((d) => d.solved).length ?? 0;

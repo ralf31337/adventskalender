@@ -9,7 +9,7 @@ export function QuestionsEditor() {
   const { busy, status, run } = useAction();
 
   useEffect(() => {
-    void run(async () => setQuestions(await api.get<Question[]>('/api/admin/questions')));
+    void run(async () => setQuestions(await api.get<Question[]>('api/admin/questions')));
   }, [run]);
 
   function update(day: number, field: keyof Omit<Question, 'day'>, value: string) {
@@ -19,7 +19,7 @@ export function QuestionsEditor() {
 
   async function save() {
     const ok = await run(async () => {
-      setQuestions(await api.put<Question[]>('/api/admin/questions', questions));
+      setQuestions(await api.put<Question[]>('api/admin/questions', questions));
     }, 'Fragen gespeichert.');
     if (ok) setDirty(false);
   }

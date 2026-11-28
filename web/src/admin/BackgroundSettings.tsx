@@ -12,7 +12,7 @@ export function BackgroundSettings() {
   const { busy, status, setStatus, run } = useAction();
 
   useEffect(() => {
-    void run(async () => setHasBackground(Boolean((await api.get<Settings>('/api/admin/settings')).backgroundFile)));
+    void run(async () => setHasBackground(Boolean((await api.get<Settings>('api/admin/settings')).backgroundFile)));
   }, [run]);
 
   async function upload(file: File) {
@@ -22,7 +22,7 @@ export function BackgroundSettings() {
     }
     const form = new FormData();
     form.append('file', file);
-    const ok = await run(() => api.post('/api/admin/background', form), 'Hintergrund gespeichert.');
+    const ok = await run(() => api.post('api/admin/background', form), 'Hintergrund gespeichert.');
     if (ok) {
       setHasBackground(true);
       setVersion(Date.now());
@@ -31,7 +31,7 @@ export function BackgroundSettings() {
   }
 
   async function remove() {
-    const ok = await run(() => api.delete('/api/admin/background'), 'Hintergrund entfernt.');
+    const ok = await run(() => api.delete('api/admin/background'), 'Hintergrund entfernt.');
     if (ok) setHasBackground(false);
   }
 
@@ -41,7 +41,7 @@ export function BackgroundSettings() {
       <p className="muted">PNG, JPG oder WebP, maximal 10 MB. Ohne Bild wird ein winterlicher Farbverlauf verwendet.</p>
       <div
         className="background-preview"
-        style={hasBackground ? { backgroundImage: `url(/api/background?v=${version})` } : undefined}
+        style={hasBackground ? { backgroundImage: `url(api/background?v=${version})` } : undefined}
       >
         {!hasBackground && <span>Standard-Hintergrund</span>}
       </div>

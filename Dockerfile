@@ -16,6 +16,7 @@ FROM node:24-alpine
 ENV NODE_ENV=production \
     PORT=3024 \
     DATA_DIR=/data \
+    BASE_PATH= \
     TZ=Europe/Berlin
 RUN apk add --no-cache tzdata su-exec \
     && mkdir -p /data \
@@ -28,6 +29,6 @@ COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 VOLUME /data
 EXPOSE 3024
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -qO- "http://127.0.0.1:${PORT}/api/health" >/dev/null || exit 1
+  CMD wget -qO- "http://127.0.0.1:${PORT}/healthz" >/dev/null || exit 1
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "dist/server.js"]

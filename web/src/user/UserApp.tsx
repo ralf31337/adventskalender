@@ -11,7 +11,7 @@ export function UserApp() {
 
   useEffect(() => {
     api
-      .get<{ keyword: string }>('/api/me')
+      .get<{ keyword: string }>('api/me')
       .then(({ keyword }) => setSession({ state: 'user', keyword }))
       .catch((error) => {
         if (!(error instanceof ApiError) || error.status !== 401) console.error(error);
@@ -20,7 +20,7 @@ export function UserApp() {
   }, []);
 
   const logout = useCallback(async () => {
-    await api.post('/api/logout');
+    await api.post('api/logout');
     setSession({ state: 'anonymous' });
   }, []);
 

@@ -14,7 +14,7 @@ export function PasswordChange() {
       setStatus({ kind: 'error', text: 'Die neuen Passwörter stimmen nicht überein.' });
       return;
     }
-    const ok = await run(() => api.post('/api/admin/password', { current, next }), 'Passwort geändert.');
+    const ok = await run(() => api.post('api/admin/password', { current, next }), 'Passwort geändert.');
     if (ok) {
       setCurrent('');
       setNext('');
